@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>สมัครสมาชิก</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body style="background-color: #f4f6f9; margin: 0; padding: 20px;">
+
+
+<div style="width: 600px; margin: 20px auto; background-color: #ffffff; padding: 35px 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+
+    <h1 style="text-align: center; color: #333; font-size: 24px; margin-top: 0; margin-bottom: 25px;">
+        <i class="fa-solid fa-user-plus" style="color: #2997d8; font-size: 28px;"></i> สมัครสมาชิก
+    </h1>
+
+   
+
+            <tr>
+                <td style="text-align: center"width: 150px; text-align: right; padding-right: 18px; font-weight: bold; font-size: 14px; color: #333; vertical-align: top; padding-top: 10px;">Username</td>
+                <td>
+                    <div style="display: flex; width: 100%;">
+                        <input type="text" id="usernameInput" placeholder="กรอกชื่อผู้ใช้" required style="flex: 1; padding: 10px 12px; border: 1px solid #dcdcdc; border-radius: 5px 0 0 5px; font-size: 14px; box-sizing: border-box;">
+                        <button type="button" onclick="checkUsername()" style="background-color: #2997d8; color: white; border: none; padding: 0 18px; font-weight: bold; border-radius: 0 5px 5px 0; cursor: pointer; white-space: nowrap;">ตรวจสอบ</button>
+                    </div>
+                 
+                    <div id="usernameResult" style="font-size: 12px; margin-top: 5px; font-weight: bold;"></div>
+                </td>
+            </tr>
+
+            <tr>
+                <td style="width: 150px; text-align: right; padding-right: 18px; font-weight: bold; font-size: 14px; color: #333; vertical-align: top; padding-top: 10px;">Password</td>
+                <td>
+                    <input type="password" placeholder="กรอกรหัสผ่าน" required style="width: 100%; padding: 10px 12px; border: 1px solid #dcdcdc; border-radius: 5px; font-size: 14px; box-sizing: border-box;">
+                </td>
+            </tr>
+
+
+            <tr>
+                <td style="width: 150px; text-align: right; padding-right: 18px; font-weight: bold; font-size: 14px; color: #333; vertical-align: top; padding-top: 10px;">Password อีกครั้ง</td>
+                <td>
+                    <input type="password" placeholder="กรอกรหัสผ่านอีกครั้ง" required style="width: 100%; padding: 10px 12px; border: 1px solid #dcdcdc; border-radius: 5px; font-size: 14px; box-sizing: border-box;">
+                </td>
+            </tr>
+
+            <tr>
+                <td style="width: 150px; text-align: right; padding-right: 18px; font-weight: bold; font-size: 14px; color: #333; vertical-align: top; padding-top: 10px;">Email</td>
+                <td>
+                    <input type="email" placeholder="example@email.com" required style="width: 100%; padding: 10px 12px; border: 1px solid #dcdcdc; border-radius: 5px; font-size: 14px; box-sizing: border-box;">
+                    <div style="color: #2962ff; font-size: 11px; margin-top: 5px;">กรุณาใส่ให้ตรง มิเช่นนั้นจะไม่สามารถเปลี่ยนข้อมูลภายหลังได้</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td style="width: 150px; text-align: right; padding-right: 18px; font-weight: bold; font-size: 14px; color: #333; vertical-align: top; padding-top: 10px;">เพศ</td>
+                <td>
+                    <select style="width: 100%; padding: 10px 12px; border: 1px solid #dcdcdc; border-radius: 5px; font-size: 14px; box-sizing: border-box; background-color: white;">
+                        <option value="male">ชาย</option>
+                        <option value="female">หญิง</option>
+                        <option value="unknow">ไม่ระบุ</option>
+                    </select>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td style="width: 150px; text-align: right; padding-right: 18px; font-weight: bold; font-size: 14px; color: #333; vertical-align: top; padding-top: 10px;">วันเกิด</td>
+                <td>
+                    <input type="date" value="1990-01-01" style="width: 100%; padding: 10px 12px; border: 1px solid #dcdcdc; border-radius: 5px; font-size: 14px; box-sizing: border-box;">
+                    <div style="color: #2962ff; font-size: 11px; margin-top: 5px;">กรุณาใส่ให้ตรง มิเช่นนั้นจะไม่สามารถเปลี่ยนข้อมูลภายหลังได้</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td style="width: 150px; text-align: right; padding-right: 18px; font-weight: bold; font-size: 14px; color: #333; vertical-align: top; padding-top: 10px;">กรอกตัวอักษรที่เห็น</td>
+                <td>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <div style="background: repeating-linear-gradient(45deg, #eee, #eee 5px, #e2e2e2 5px, #e2e2e2 10px); border: 1px solid #ccc; padding: 6px 22px; font-family: 'Courier New', monospace; font-size: 24px; font-weight: bold; letter-spacing: 6px; color: #444; border-radius: 5px; text-decoration: line-through;">2c8g4</div>
+                        <button type="button" style="background-color: #2979ff; color: white; border: none; width: 38px; height: 38px; border-radius: 6px; cursor: pointer; font-size: 20px;">&#8635;</button>
+                    </div>
+                    <input type="text" placeholder="กรอกตัวอักษรที่เห็น" required style="width: 100%; padding: 10px 12px; border: 1px solid #dcdcdc; border-radius: 5px; font-size: 14px; box-sizing: border-box;">
+                </td>
+            </tr>
+
+
+            <tr>
+                <td></td>
+                <td>
+                    <button type="submit" style="width: 100%; padding: 12px; border: none; border-radius: 6px; color: white; font-size: 16px; font-weight: bold; cursor: pointer; background: linear-gradient(to right, #ffb300, #f44336); margin-top: 5px;">
+                        <i class="fa-solid fa-user-plus"></i> สมัครสมาชิก
+                    </button>
+                    <div style="text-align: center; margin-top: 18px; font-size: 14px; color: #444; font-weight: bold;">
+                        มีบัญชีอยู่แล้ว? <a href="#" style="color: #2997d8; text-decoration: none;">เข้าสู่ระบบ</a>
+                    </div>
+                </td>
+            </tr>
+
+        </table>
+    </form>
+</div>
+
+</body>
+</html>
